@@ -214,6 +214,11 @@ article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; 
 .link:hover, .link:focus-visible,
 .menu-komputer a:hover, .menu-komputer a:focus-visible { background-size: 100% 2px; }
 
+/* hover: none = ekran dotykowy, nie da sie najechac, wiec kreska jest widoczna od razu */
+@media (hover: none) {
+    .link { background-size: 100% 2px; }
+}
+
 /* JAK PRACUJE */
 .jak { padding: 64px var(--bok); background: var(--tekst); color: var(--tlo); }
 .jak h2 { color: var(--roz); margin-bottom: 32px; }
