@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aleksandra Cichorz - strony dla małych firm</title>
+    <meta name="description" content="Projektuję i koduję strony internetowe dla małych firm. Zobacz moje projekty.">
+    <link rel="icon" href="zdj/ikona.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAGŁÓWEK -->
+    <div class="hero" id="start">
+        <header>
+            <a href="#start" class="logo">Aleksandra Cichorz <span>web design</span></a>
+
+            <!-- details + summary = rozwijane menu wbudowane w HTML: klik w summary pokazuje reszte -->
+            <details class="menu">
+                <summary aria-label="Menu"><span class="plus"></span></summary>
+                <nav>
+                    <a href="#projekty">Projekty</a>
+                    <a href="#jak">Jak pracuję</a>
+                    <a href="#kontakt">Kontakt</a>
+                </nav>
+            </details>
+
+            <nav class="menu-komputer">
+                <a href="#projekty">Projekty</a>
+                <a href="#jak">Jak pracuję</a>
+                <a href="#kontakt">Kontakt</a>
+            </nav>
+        </header>
+
+        <h1>Projektuję strony dla małych firm.</h1>
+        <div class="hero-dol">
+            <p>Od projektu w Figmie po gotową stronę. Prosto, czytelnie, najpierw na telefon.</p>
+            <a href="#kontakt" class="przycisk">Napisz do mnie</a>
+        </div>
+    </div>
+
+    <main>
+        <!-- PROJEKTY: nowy projekt = skopiuj caly <article> i podmien zdjecia, teksty i link -->
+        <section class="projekty" id="projekty">
+            <h2>Projekty.</h2>
+
+            <div class="siatka">
+                <article>
+                    <div class="obraz zielony">
+                        <p class="etykiety"><span>Strona firmowa</span> <span class="roz">Projekt i kod</span></p>
+                        <img src="zdj/rusztowania-komputer.jpg" class="komputer" width="1200" height="806" alt="Strona Andrzej Cichorz Rusztowania na komputerze">
+                        <img src="zdj/rusztowania-telefon.jpg" class="telefon" width="440" height="954" alt="Ta sama strona na telefonie">
+                    </div>
+                    <h3>Andrzej Cichorz Rusztowania</h3>
+                    <p>Wypożyczalnia rusztowań z Mszany Dolnej. Cennik, realizacje i telefon zawsze pod ręką.</p>
+                    <a href="https://aleksandracichorz.github.io/andrzej_cichorz_rusztowania/" class="link">Zobacz stronę →</a>
+                </article>
+
+                <article>
+                    <div class="obraz roz">
+                        <p class="etykiety"><span>Projekt koncepcyjny</span> <span class="zielony">Projekt i kod</span></p>
+                        <img src="zdj/mszana-bud-komputer.jpg" class="komputer" width="1200" height="806" alt="Strona Mszana Bud na komputerze">
+                        <img src="zdj/mszana-bud-telefon.jpg" class="telefon" width="440" height="954" alt="Ta sama strona na telefonie">
+                    </div>
+                    <h3>Mszana Bud</h3>
+                    <p>Strona dla przykładowej firmy budowlanej. Usługi, realizacje i wycena w jednym miejscu.</p>
+                    <a href="https://aleksandracichorz.github.io/budomex/" class="link">Zobacz stronę →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- JAK PRACUJE -->
+        <section class="jak" id="jak">
+            <h2>Jak pracuję.</h2>
+            <div>
+                <!-- open = ten punkt jest rozwiniety od razu -->
+                <details open>
+                    <summary>Rozmowa <span class="plus"></span></summary>
+                    <p>Mówisz, czym się zajmujesz i czego potrzebują Twoi klienci.</p>
+                </details>
+                <details>
+                    <summary>Projekt w Figmie <span class="plus"></span></summary>
+                    <p>Widzisz, jak strona będzie wyglądać, zanim powstanie kod. Na tym etapie poprawki są najłatwiejsze.</p>
+                </details>
+                <details>
+                    <summary>Kod <span class="plus"></span></summary>
+                    <p>Zamieniam projekt w stronę, która działa na telefonie i komputerze.</p>
+                </details>
+                <details>
+                    <summary>Publikacja <span class="plus"></span></summary>
+                    <p>Wrzucam stronę do internetu i sprawdzam, czy wszystko działa.</p>
+                </details>
+            </div>
+        </section>
+    </main>
+
+    <!-- KONTAKT: adres e-mail zmien w DWOCH miejscach (po mailto: i miedzy znacznikami) -->
+    <footer class="kontakt" id="kontakt">
+        <h2>Zróbmy Twoją stronę.</h2>
+        <a href="mailto:TWOJ-EMAIL" class="przycisk">TWOJ-EMAIL</a>
+        <p>© 2026 Aleksandra Cichorz</p>
+    </footer>
+
+    <script>
+        // na telefonie: po kliknieciu linku w menu zamknij menu
+        const menu = document.querySelector('.menu');
+        menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.open = false));
+    </script>
+</body>
+</html>

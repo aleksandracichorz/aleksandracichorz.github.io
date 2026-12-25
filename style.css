@@ -1,0 +1,258 @@
+/* CZCIONKI: pliki sa w repo, wiec strona nie laczy sie z Google.
+   unicode-range = ten plik jest pobierany tylko dla tych znakow (latin-ext = polskie litery) */
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 500;
+    font-display: swap;
+    src: url(fonty/space-grotesk-latin-ext-500-normal.woff2) format("woff2");
+    unicode-range: U+D, U+20, U+A0, U+100-130, U+132-151, U+154-180, U+18F, U+192, U+1A0-1A1, U+1AF-1B0, U+1C4-1DC, U+1E6-1E7, U+1EA-1EB, U+1FA-21B, U+22A-22D, U+230-233, U+237, U+243, U+251, U+259, U+2B9-2BA, U+2BC, U+2BE-2BF, U+2C7-2CC, U+2DD, U+300-301, U+303-304, U+308-309, U+323, U+1E08-1E09, U+1E0C-1E0F, U+1E14-1E17, U+1E1C-1E1D, U+1E20-1E21, U+1E24-1E25, U+1E2A-1E2B, U+1E2E-1E2F, U+1E36-1E3B, U+1E42-1E49, U+1E4C-1E53, U+1E5A-1E69, U+1E6C-1E6F, U+1E78-1E7B, U+1E80-1E85, U+1E8E-1E8F, U+1E92-1E93, U+1E97, U+1E9E, U+1EF2-1EF9, U+2020, U+20A1, U+20A3-20A4, U+20A6-20A7, U+20A9, U+20AB, U+20AD, U+20B1-20B2, U+20B5, U+20B9-20BA, U+20BC-20BD, U+20BF, U+2113;
+}
+
+@font-face {
+    font-family: "Space Grotesk";
+    font-weight: 500;
+    font-display: swap;
+    src: url(fonty/space-grotesk-latin-500-normal.woff2) format("woff2");
+    unicode-range: U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonty/inter-latin-ext-400-normal.woff2) format("woff2");
+    unicode-range: U+0, U+20, U+A0, U+100-130, U+132-148, U+14A-151, U+154-1C3, U+1C5-254, U+256-27B, U+27E-284, U+286-290, U+292-2A4, U+2A6-2BA, U+2BC-2C5, U+2C7-2CC, U+2CE-2D7, U+2DD-301, U+303-304, U+308-309, U+323, U+1D00, U+1D0D, U+1D1B, U+1D43, U+1D47-1D49, U+1D4D, U+1D4F-1D50, U+1D52, U+1D56-1D58, U+1D5B, U+1D62-1D65, U+1D9C, U+1DA0, U+1DBB, U+1DBF, U+1E00-1E9B, U+1E9D-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20AF, U+20B1-20B5, U+20B8-20BA, U+20BC-20BF, U+2113, U+2C7C, U+2C7F, U+A7FF;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-weight: 400;
+    font-display: swap;
+    src: url(fonty/inter-latin-400-normal.woff2) format("woff2");
+    unicode-range: U+0, U+20-7E, U+A0-AC, U+AE-FF, U+131, U+152-153, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2002, U+2009, U+200B, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2032-2033, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+FEFF;
+}
+
+/* KOLORY (te same co w Figmie) */
+:root {
+    --tlo: #F5F4F5;
+    --tekst: #2C141B;
+    --tekst-drugi: #5F5458;
+    --roz: #D9AAC9;
+    --zielony: #C0D9AA;
+    /* odstep z bokow: min. 24px, a na duzych ekranach tyle, zeby tresc miala 1280px */
+    --bok: max(24px, calc((100% - 1280px) / 2));
+}
+
+/* PODSTAWY */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }   /* plynne przewijanie do sekcji */
+
+body {
+    background: var(--tlo);
+    color: var(--tekst);
+    font: 16px/1.5 "Inter", sans-serif;
+}
+
+a { color: inherit; }   /* inherit = kolor taki jak tekst wokol */
+
+/* widoczna ramka dla osob, ktore poruszaja sie klawiatura */
+a:focus-visible,
+summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+
+h1, h2, h3, summary, .logo {
+    font-family: "Space Grotesk", sans-serif;
+    font-weight: 500;
+}
+
+/* clamp(min, plynnie, max) = tekst rosnie razem z szerokoscia ekranu */
+h1 { font-size: clamp(48px, 9vw, 128px); line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-size: clamp(48px, 6vw, 80px); line-height: 1.05; letter-spacing: -0.02em; }
+h3 { font-size: 24px; line-height: 1.2; }
+
+.roz { background: var(--roz); }
+.zielony { background: var(--zielony); }
+
+.przycisk {
+    display: inline-block;
+    padding: 14px 28px;
+    border: 1.5px solid;            /* bez koloru = bierze kolor tekstu */
+    border-radius: 100px;
+    font-size: 18px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, color 0.2s;
+}
+
+.przycisk:hover { background: var(--tekst); color: var(--tlo); }
+
+/* NAGLOWEK */
+.hero { background: var(--roz); padding: 28px var(--bok) 40px; }
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 64px;
+}
+
+.logo { font-size: 18px; line-height: 1.2; text-align: center; text-decoration: none; }
+
+.logo span {
+    display: block;
+    font: 10px/1.4 "Inter", sans-serif;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.hero-dol { margin-top: 20px; }
+.hero-dol p { max-width: 420px; margin-bottom: 24px; }
+
+/* znak plus z dwoch kresek; po otwarciu pionowa kreska znika i zostaje minus */
+.plus {
+    flex-shrink: 0;                 /* nie zwezaj, gdy brakuje miejsca */
+    width: 14px;
+    height: 14px;
+    background:
+        linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+        linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+}
+
+details[open] > summary .plus { background-size: 100% 2px, 0 0; }
+
+summary { cursor: pointer; list-style: none; }          /* list-style: none = bez trojkata */
+summary::-webkit-details-marker { display: none; }      /* to samo dla Safari */
+
+/* MENU NA TELEFONIE */
+.menu { position: relative; }
+
+.menu summary {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--tekst);
+    color: var(--tlo);
+}
+
+.menu nav {
+    position: absolute;
+    top: 56px;
+    right: 0;
+    z-index: 1;                     /* menu nad reszta strony */
+    padding: 12px 24px;
+    border-radius: 8px;
+    background: var(--tekst);
+    color: var(--tlo);
+}
+
+.menu nav a {
+    display: block;
+    padding: 12px 0;
+    font: 500 22px "Space Grotesk", sans-serif;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu-komputer { display: none; }
+
+/* PROJEKTY */
+.projekty { padding: 64px var(--bok); }
+.siatka { display: grid; gap: 48px; margin-top: 32px; }
+
+.obraz {
+    position: relative;             /* zdjecia w srodku ustawiaja sie wzgledem tego pola */
+    aspect-ratio: 1 / 1;            /* kwadrat */
+    border-radius: 8px;
+    overflow: hidden;               /* przytnij to, co wystaje */
+}
+
+.etykiety { padding: 16px; font-size: 14px; }
+
+.etykiety span {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+.etykiety span:first-child { background: var(--tlo); }
+
+.obraz img { position: absolute; height: auto; transition: transform 0.4s; }
+.komputer { left: 5%; top: 21%; width: 82%; border-radius: 8px; }
+
+.telefon {
+    right: 5%;
+    top: 42%;
+    width: 31%;
+    border-radius: 12px;
+    border: 3px solid var(--tekst);
+}
+
+article:hover .telefon { transform: translateY(-12px); }   /* telefon lekko sie unosi */
+
+article h3 { margin: 16px 0 8px; }
+article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; }
+.link { text-underline-offset: 4px; }                      /* odsun podkreslenie od tekstu */
+.link:hover { text-decoration-thickness: 2px; }
+
+/* JAK PRACUJE */
+.jak { padding: 64px var(--bok); background: var(--tekst); color: var(--tlo); }
+.jak h2 { color: var(--roz); margin-bottom: 32px; }
+.jak details { border-top: 1px solid; padding: 18px 0; }
+
+.jak summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 24px;
+}
+
+.jak .plus { color: var(--roz); }
+.jak p { margin-top: 12px; max-width: 480px; }
+
+/* KONTAKT */
+.kontakt { padding: 64px var(--bok) 32px; background: var(--zielony); }
+.kontakt h2 { margin-bottom: 24px; }
+.kontakt p { margin-top: 64px; font-size: 14px; }
+
+/* KOMPUTER: od 900px szerokosci */
+@media (min-width: 900px) {
+    :root { --bok: max(48px, calc((100% - 1280px) / 2)); }
+
+    body { font-size: 18px; }
+
+    .menu { display: none; }
+    .menu-komputer { display: flex; gap: 32px; }
+    .menu-komputer a { text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+    .menu-komputer a:hover { border-color: currentColor; }
+
+    .hero { padding-bottom: 64px; }
+    header { margin-bottom: 120px; }
+    .hero-dol { display: flex; justify-content: space-between; align-items: end; margin-top: 48px; }
+    .hero-dol p { font-size: 22px; max-width: 520px; margin: 0; }
+
+    .projekty, .jak { padding-block: 120px; }              /* padding-block = gora i dol */
+    .siatka { grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 56px; }
+    .obraz { aspect-ratio: 5 / 4; }
+    .komputer { top: 19%; }
+    .telefon { top: 38%; width: 25%; }
+    h3 { font-size: 28px; }
+
+    .jak { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .jak summary { font-size: 28px; }
+    .jak details { padding: 24px 0; }
+
+    .kontakt { padding-top: 120px; }
+    .kontakt h2 { font-size: clamp(48px, 9vw, 128px); margin-bottom: 40px; }
+    .kontakt p { margin-top: 120px; }
+}
+
+/* ktos wylaczyl animacje w systemie: szanujemy to */
+@media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    html { scroll-behavior: auto; }
+}
