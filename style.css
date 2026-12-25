@@ -221,6 +221,21 @@ article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; 
 .kontakt .przycisk { padding-inline: 20px; font-size: min(18px, 4vw); }
 .kontakt p { margin-top: 64px; font-size: 14px; }
 
+/* ANIMACJE: element wyplywa z dolu i robi sie widoczny */
+@keyframes wylon {
+    from { opacity: 0; transform: translateY(40px); }
+}
+
+/* naglowek: od razu po otwarciu strony, jeden element po drugim
+   backwards = element jest ukryty juz podczas czekania na swoja kolej */
+h1 { animation: wylon 0.8s ease-out backwards; }
+.hero-dol { animation: wylon 0.8s 0.25s ease-out backwards; }
+
+/* reszta: skrypt w index.html ukrywa elementy i pokazuje je przy przewijaniu */
+.czeka { opacity: 0; }
+.widac { animation: wylon 0.8s ease-out backwards; }
+article.widac:nth-child(2) { animation-delay: 0.15s; }   /* drugi projekt chwile po pierwszym */
+
 /* KOMPUTER: od 900px szerokosci */
 @media (min-width: 900px) {
     :root { --bok: max(48px, calc((100% - 1280px) / 2)); }
@@ -255,6 +270,6 @@ article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; 
 
 /* ktos wylaczyl animacje w systemie: szanujemy to */
 @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+    * { transition: none !important; animation: none !important; }
     html { scroll-behavior: auto; }
 }

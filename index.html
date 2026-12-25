@@ -105,6 +105,21 @@
         // na telefonie: po kliknieciu linku w menu zamknij menu
         const menu = document.querySelector('.menu');
         menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.open = false));
+
+        // elementy wylaniaja sie przy przewijaniu
+        // IntersectionObserver = daje znac, gdy element wchodzi na ekran
+        const obserwator = new IntersectionObserver(wpisy => {
+            wpisy.forEach(wpis => {
+                if (!wpis.isIntersecting) return;
+                wpis.target.classList.replace('czeka', 'widac');
+                obserwator.unobserve(wpis.target);   // animacja tylko raz
+            });
+        }, { threshold: 0.1 });                      // 0.1 = gdy widac 10% elementu
+
+        document.querySelectorAll('h2, article, .jak details, .kontakt .przycisk').forEach(element => {
+            element.classList.add('czeka');
+            obserwator.observe(element);
+        });
     </script>
 </body>
 </html>
