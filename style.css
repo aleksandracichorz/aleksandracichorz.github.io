@@ -217,6 +217,8 @@ article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; 
 /* KONTAKT */
 .kontakt { padding: 64px var(--bok) 32px; background: var(--zielony); }
 .kontakt h2 { margin-bottom: 24px; }
+/* dlugi e-mail: mniejszy tekst na malych telefonach, zeby sie zmiescil (4vw = 4% szerokosci ekranu) */
+.kontakt .przycisk { padding-inline: 20px; font-size: min(18px, 4vw); }
 .kontakt p { margin-top: 64px; font-size: 14px; }
 
 /* KOMPUTER: od 900px szerokosci */
