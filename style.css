@@ -117,9 +117,14 @@ header {
     background:
         linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
         linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: background-size 0.3s, transform 0.3s;
 }
 
-details[open] > summary .plus { background-size: 100% 2px, 0 0; }
+/* otwarte: plus obraca sie i zmienia w minus (:not(.zamyka) = chyba ze wlasnie sie zamyka) */
+details[open]:not(.zamyka) > summary .plus {
+    background-size: 100% 2px, 2px 0;
+    transform: rotate(180deg);
+}
 
 summary { cursor: pointer; list-style: none; }          /* list-style: none = bez trojkata */
 summary::-webkit-details-marker { display: none; }      /* to samo dla Safari */
@@ -195,8 +200,19 @@ article:hover .telefon { transform: translateY(-12px); }   /* telefon lekko sie 
 
 article h3 { margin: 16px 0 8px; }
 article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; }
-.link { text-underline-offset: 4px; }                      /* odsun podkreslenie od tekstu */
-.link:hover { text-decoration-thickness: 2px; }
+
+/* KRESKA POD LINKAMI: to tlo o wysokosci 2px, ktore ma szerokosc 0.
+   Po najechaniu rosnie od lewej do 100%. currentColor = kolor tekstu */
+.link,
+.menu-komputer a {
+    padding-bottom: 4px;
+    text-decoration: none;
+    background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat;
+    transition: background-size 0.3s ease-out;
+}
+
+.link:hover, .link:focus-visible,
+.menu-komputer a:hover, .menu-komputer a:focus-visible { background-size: 100% 2px; }
 
 /* JAK PRACUJE */
 .jak { padding: 64px var(--bok); background: var(--tekst); color: var(--tlo); }
@@ -212,7 +228,7 @@ article > p { color: var(--tekst-drugi); max-width: 480px; margin-bottom: 12px; 
 }
 
 .jak .plus { color: var(--roz); }
-.jak p { margin-top: 12px; max-width: 480px; }
+.jak p { margin-top: 12px; max-width: 480px; overflow: hidden; }   /* hidden = tekst nie wystaje podczas zwijania */
 
 /* KONTAKT */
 .kontakt { padding: 64px var(--bok) 32px; background: var(--zielony); }
@@ -244,8 +260,6 @@ article.widac:nth-child(2) { animation-delay: 0.15s; }   /* drugi projekt chwile
 
     .menu { display: none; }
     .menu-komputer { display: flex; gap: 32px; }
-    .menu-komputer a { text-decoration: none; padding-bottom: 4px; border-bottom: 2px solid transparent; }
-    .menu-komputer a:hover { border-color: currentColor; }
 
     .hero { padding-bottom: 64px; }
     header { margin-bottom: 120px; }

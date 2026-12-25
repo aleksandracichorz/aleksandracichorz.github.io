@@ -106,6 +106,43 @@
         const menu = document.querySelector('.menu');
         menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => menu.open = false));
 
+        // JAK PRACUJE: plynne rozwijanie i zwijanie
+        const bezRuchu = matchMedia('(prefers-reduced-motion: reduce)').matches;   // ktos wylaczyl animacje w systemie
+
+        document.querySelectorAll('.jak details').forEach(krok => {
+            const opis = krok.querySelector('p');
+
+            krok.querySelector('summary').addEventListener('click', e => {
+                e.preventDefault();                                   // sami otwieramy, zeby dodac animacje
+                const otwieram = !krok.open || krok.classList.contains('zamyka');
+                const start = krok.open ? opis.offsetHeight : 0;      // wysokosc w tej chwili
+                opis.getAnimations().forEach(a => a.cancel());        // przerwij poprzednia animacje
+
+                krok.open = true;
+                krok.classList.toggle('zamyka', !otwieram);
+                const pelna = opis.offsetHeight;
+
+                const animacja = opis.animate([
+                    { height: start + 'px', opacity: otwieram ? 0 : 1, marginTop: otwieram ? 0 : '12px' },
+                    { height: (otwieram ? pelna : 0) + 'px', opacity: otwieram ? 1 : 0, marginTop: otwieram ? '12px' : 0 }
+                ], { duration: bezRuchu ? 0 : 300, easing: 'ease-out', fill: 'forwards' });   // forwards = zostan w ostatniej klatce
+
+                animacja.onfinish = () => {
+                    if (!otwieram) krok.open = false;
+                    krok.classList.remove('zamyka');
+                    animacja.cancel();                                // posprzataj, dalej dziala zwykly CSS
+                };
+            });
+        });
+
+        // E-MAIL: na komputerze otworz nowa wiadomosc w Gmailu, na telefonie dziala zwykly mailto
+        const mail = document.querySelector('.kontakt .przycisk');
+        if (matchMedia('(hover: hover)').matches) {                   // hover: hover = urzadzenie z myszka
+            const adres = mail.href.replace('mailto:', '');
+            mail.href = 'https://mail.google.com/mail/?view=cm&to=' + adres;
+            mail.target = '_blank';                                   // nowa karta
+        }
+
         // elementy wylaniaja sie przy przewijaniu
         // IntersectionObserver = daje znac, gdy element wchodzi na ekran
         const obserwator = new IntersectionObserver(wpisy => {
